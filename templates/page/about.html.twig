@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}À propos - Tech Blog{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="about-page">
+        <div class="about-header">
+            <h1>À propos de Tech Blog</h1>
+            <p>Votre source d'information sur les dernières technologies</p>
+        </div>
+        
+        <div class="about-content">
+            <div class="about-section">
+                <h2>Notre mission</h2>
+                <p>Chez Tech Blog, nous sommes passionnés par la technologie et l'innovation. Notre mission est de vous fournir des articles de qualité sur le développement web, les frameworks, les meilleures pratiques et les dernières tendances du secteur.</p>
+            </div>
+            
+            <div class="about-section">
+                <h2>Ce que nous partageons</h2>
+                <ul>
+                    <li>Tutoriels sur les frameworks modernes (Symfony, React, Vue.js)</li>
+                    <li>Conseils sur les bonnes pratiques de développement</li>
+                    <li>Actualités sur les nouvelles technologies</li>
+                    <li>Guides sur l'administration serveur</li>
+                    <li>Analyses des outils de développement</li>
+                </ul>
+            </div>
+            
+            <div class="about-section">
+                <h2>Notre équipe</h2>
+                <p>Nous sommes une agence web spécialisée dans le développement d'applications modernes et performantes. Notre équipe d'experts partage son expertise à travers ce blog pour aider la communauté des développeurs.</p>
+            </div>
+        </div>
+        
+        <div class="about-cta">
+            <h2>Rejoignez notre communauté</h2>
+            <p>Suivez-nous pour ne manquer aucune de nos publications et participez aux discussions dans les commentaires.</p>
+            <a href="{{ path('app_home') }}" class="btn btn-primary">Voir les derniers articles</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

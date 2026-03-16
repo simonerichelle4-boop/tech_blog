@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }} - Tech Blog{% endblock %}
+
+{% block body %}
+<div class="container">
+    {% for type, messages in app.session.flashbag.all() %}
+        {% for message in messages %}
+            <div class="alert alert-{{ type }} flash-message" id="flash-message">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endfor %}
+    
+    <nav class="breadcrumb">
+        <a href="{{ path('app_home') }}">Accueil</a> > 
+        <span>{{ post.title }}</span>
+    </nav>
+
+    <article class="post-detail">
+        <header class="post-header">
+            <h1>{{ post.title }}</h1>
+            <div class="post-meta-info">
+                {% if post.categories|length > 0 %}
+                    <div class="categories">
+                        {% for category in post.categories %}
+                            <span class="category-tag">{{ category.name }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        </header>
+        
+        <div class="post-content">
+            <p>{{ post.content|nl2br }}</p>
+        </div>
+    </article>
+
+    <section class="comments-section">
+        <h2>Commentaires</h2>
+        
+        {% if post.comments|length > 0 %}
+            <div class="comments-list">
+                {% for comment in post.comments %}
+                    <div class="comment">
+                        <div class="comment-header">
+                            <strong>{{ comment.username }}</strong>
+                            <span class="comment-date">{{ comment.createdAt|date('d/m/Y H:i') }} (Europe/Paris)</span>
+                        </div>
+                        <div class="comment-content">
+                            <p>{{ comment.content|nl2br }}</p>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="no-comments">Soyez le premier à commenter cet article !</p>
+        {% endif %}
+
+        <div class="comment-form-container">
+            <h3>Ajouter un commentaire</h3>
+            {{ form_start(commentForm, {'attr': {'class': 'comment-form'}}) }}
+                {{ form_errors(commentForm) }}
+                
+                <div class="form-group">
+                    {{ form_label(commentForm.username, 'Votre nom') }}
+                    {{ form_widget(commentForm.username, {'attr': {'class': 'form-control', 'placeholder': 'Entrez votre nom'}}) }}
+                    {{ form_errors(commentForm.username) }}
+                </div>
+                
+                <div class="form-group">
+                    {{ form_label(commentForm.content, 'Votre commentaire') }}
+                    {{ form_widget(commentForm.content, {'attr': {'class': 'form-control', 'placeholder': 'Entrez votre commentaire', 'rows': 4}}) }}
+                    {{ form_errors(commentForm.content) }}
+                </div>
+                
+                {{ form_rest(commentForm) }}
+                
+                <button type="submit" class="btn btn-primary">Envoyer le commentaire</button>
+            {{ form_end(commentForm) }}
+        </div>
+    </section>
+</div>
+
+<script>
+// Faire disparaître le message flash après 3 secondes
+document.addEventListener('DOMContentLoaded', function() {
+    const flashMessage = document.getElementById('flash-message');
+    if (flashMessage) {
+        setTimeout(function() {
+            flashMessage.style.transition = 'opacity 0.5s ease-out';
+            flashMessage.style.opacity = '0';
+            setTimeout(function() {
+                flashMessage.remove();
+            }, 500);
+        }, 3000);
+        
+        // Vider le formulaire s'il y a eu une soumission réussie
+        const commentForm = document.querySelector('.comment-form');
+        if (commentForm) {
+            commentForm.reset();
+        }
+    }
+});
+</script>
+{% endblock %}
